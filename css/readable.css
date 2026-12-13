@@ -1,0 +1,52 @@
+/*
+ * Readability: larger text for every guest, most of all on phones.
+ *
+ * Almost every size on the site is in rem, so raising the root size scales
+ * all text together. It is a percentage, so a phone's own "larger text"
+ * setting still adds on top. On phones the small uppercase labels (dates,
+ * buttons, form labels, countdown units) also get a floor and tighter
+ * letter-spacing, so they stay legible and still fit on one line.
+ * Loaded last, after world.css.
+ */
+html{font-size:106.25%}                       /* 17px */
+
+/* The opening screen: the names, "Wedding Invitation" and "Tap To Begin"
+   are the first thing every guest reads, so they get the largest step. */
+:root #intro .names{background:radial-gradient(ellipse min(96vw,720px) 340px at 50% 50%,rgba(26,16,8,.72) 0%,rgba(26,16,8,.48) 55%,transparent 100%)}
+:root #intro .names .pre{font-size:clamp(1.25rem,5vw,1.6rem)}
+:root #intro .names .who{font-size:clamp(3.2rem,14vw,6rem)}
+:root #intro .names .post{margin-top:18px;padding-left:.28em;font-size:clamp(.9rem,3.4vw,1.15rem);letter-spacing:.28em}
+:root #intro .hint{font-size:clamp(.85rem,3.2vw,1rem);letter-spacing:.3em;padding:12px 22px 12px calc(22px + .3em)}
+
+/* The footer credit ("crafted with love by ...") keeps its original size. */
+:root .credit{font-size:11.2px}
+
+@media (max-width:767px){
+  html{font-size:118.75%}                     /* 19px */
+
+  /* Body copy: a touch larger and darker-weighted than the airy 300. */
+  :root .lead,:root .event .desc,:root .chapter p,:root .venue-foot p{font-size:1rem;font-weight:400}
+
+  /* Small uppercase labels: at least ~14px, with less tracking. */
+  :root .eyebrow,
+  :root .gan-cap,
+  :root .scroll-cue .sc-label,
+  :root .person-label,
+  :root .person-city,
+  :root .chap-label,
+  :root .field-label,
+  :root .meta span,
+  :root .ev-date,
+  :root .si-cue,
+  :root .social a{font-size:.75rem;letter-spacing:.2em}
+  :root .ev-date{letter-spacing:.16em}         /* the date itself never splits (&nbsp; in index.html) */
+  :root .meta small{font-size:.8rem}
+  :root .btn span{font-size:.72rem;letter-spacing:.24em}
+  :root .world-on .card-half .person-label,
+  :root .world-on .card-half .person-city{font-size:.75rem;letter-spacing:.2em}
+
+  /* Countdown units sit under four narrow tiles: as large as fits. */
+  :root .tile-wrap .l{font-size:.62rem;letter-spacing:.12em}
+  :root .world-on .tile-wrap .l{padding:2px 5px 2px calc(5px + .12em)}
+  @media (max-width:480px){:root .world-on .count-sec .eyebrow{font-size:.7rem;letter-spacing:.14em!important}}
+}
